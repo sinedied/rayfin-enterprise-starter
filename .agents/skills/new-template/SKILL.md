@@ -1,6 +1,6 @@
 ---
 name: new-template
-description: Create a new branded Rayfin starter template in this repository for a specific scenario, such as a sales dashboard, an approval workflow or a field service app. Use when the user wants to add, create or scaffold a new template, starter or scenario in the collection.
+description: "Use when the user wants to add a starter template to this Rayfin template collection for a specific scenario, such as a sales dashboard, an approval workflow or a field inspection app. Triggers: new template, add a starter, create a scenario template, add a template for a use case. Copies the branded base, applies capability packs and registers the template. Do not use to create an app from a template (that is npm create @microsoft/rayfin), to change the brand (use customize-brand), or to build features inside an existing template."
 ---
 
 # New template
@@ -70,7 +70,7 @@ When a pack reports a preserved file or a failure, stop and report it.
 
 ## 6. Tailor the template
 
-1. Add a `## Scenario` section to `AGENTS.md` between `## Purpose` and the next section. Cover the scenario, users and roles, data intent, applied packs, entities to model, access rules and the extra guidance. Agents read it before building.
+1. Add a `## Scenario` section to `AGENTS.md` between `## Purpose` and the next section. Cover the scenario, users and roles, data intent, applied packs, entities to model, access rules and the extra guidance.
 2. Record only facts and rules the user stated. Never add business rules of your own.
 3. Leave pack starter files generic, such as the `Item` entity or the starter storage folder, unless the user asks to model scenario entities. Describe the target entities and access rules in the Scenario section instead.
 4. Update `README.md`: title, intro paragraph and a short `## Scenario` section listing the applied packs.
@@ -93,9 +93,7 @@ npm run lint
 npm test
 ```
 
-Skip `npm run test:template`. Some of its checks expect the Rayfin source repository and already fail on the base.
-
-Remove generated files so they stay out of the scaffold, then scaffold from the collection into a temporary folder outside the repository:
+Remove generated files, then scaffold from the collection into a temporary folder outside the repository:
 
 ```sh
 git clean -fdX templates/<name>
@@ -109,3 +107,11 @@ Delete the temporary folder afterwards.
 
 Summarize the template name, applied packs, changed files and validation results.
 Suggest a commit and a new release tag.
+
+## Gotchas
+
+- Scaffolding from a local path copies ignored files such as lockfiles, `dist` and `.env.local`. Run `git clean -fdX` on the template first.
+- Packs mutate shared manifests. Never run two `pack:add` commands at once.
+- Pack seeds scope records to their owner. Multi role access, such as supervisors reviewing other users' records, needs explicit rules in the Scenario section.
+- Non interactive `rayfin init` needs `--project-name`, and `--template-name` once the collection holds more than one template.
+- `npm run test:template` already fails on the base. Skip it.

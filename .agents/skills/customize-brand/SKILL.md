@@ -1,11 +1,10 @@
 ---
 name: customize-brand
-description: Apply an enterprise brand to every Rayfin template in this repository. Covers logo, colors, fonts, shape, voice and charts. Use when the user wants to brand, rebrand or theme the templates, or apply a design system, style guide, logo or color palette.
+description: "Use when the user wants to apply, change or update the company brand of the Rayfin templates in this repository: logo, colors, fonts, corner shape, voice, chart palette, or a design system, style guide or brand website to follow. Triggers: customize the brand, rebrand, apply our design system, use our logo and colors, theme the templates. Applies the brand to every template in templates/ at once. Do not use to create a new template (use new-template), to style one app scaffolded from a template, or for regular UI work inside one template."
 ---
 
 # Customize brand
 
-Turn the neutral templates into your company's branded starters.
 `brand/BRAND.md` is the source of truth. Every template in `templates/` gets the same brand.
 
 ## 1. Read the current state
@@ -18,12 +17,7 @@ When its frontmatter says `status: customized`, tell the user the current compan
 Ask every question in one round. Any item can be skipped.
 
 1. Company name, plus the app label in singular and plural forms, for example "Contoso App" and "Contoso Apps".
-2. Brand references, any of:
-   - design system or brand guidelines URL
-   - design tokens file (W3C tokens JSON, Figma export, Style Dictionary)
-   - CSS, SCSS or Tailwind theme file
-   - brand guide PDF or screenshots
-   - company website to sample
+2. Brand references: design system or guideline URL, design tokens file, CSS or Tailwind theme, brand PDF, screenshots or website.
 3. Logo files. SVG preferred. A square mark for the favicon and small sizes. A variant for dark backgrounds if one exists.
 4. Primary, secondary and accent colors when the references lack them.
 5. Fonts for headings, body, numbers and code, and their source: Google Fonts, company CDN, self hosted files or system fonts.
@@ -32,7 +26,6 @@ Ask every question in one round. Any item can be skipped.
 8. Chart palette when the brand defines one.
 
 Extract everything possible from the references before asking follow ups.
-Fetch URLs, read files, inspect stylesheets and token files.
 Never invent a brand value. When one is missing, derive it from known brand colors and flag it as derived.
 
 ## 3. Build the token set
@@ -89,7 +82,7 @@ npm run lint
 npm test
 ```
 
-Then check the title test, which `npm test` skips:
+Then run the title test:
 
 ```sh
 node --test --test-name-pattern="document title" scripts/generated-app-contract.test.mjs
@@ -104,3 +97,13 @@ With a browser tool, check the sign-in screen and welcome page in light and dark
 
 List changed files per template and every derived value.
 Suggest a commit and a new release tag so app creators get the brand.
+
+## Gotchas
+
+- `Welcome.css` keeps its own palette, fonts and pixel radii. Global tokens never reach it, so recompute it explicitly.
+- Tailwind v4 ignores `--font-base` and `--font-monospace` until `--font-sans` and `--font-mono` point to them.
+- `@font-face` placed before `@import 'tailwindcss'` breaks the build.
+- Bold brand colors in `accent` or `secondary` break hover contrast. The template uses them as subtle surfaces.
+- Renaming `FabricAppMark` breaks imports. Swap its SVG only.
+- `npm test` skips `scripts/*.test.mjs`, so run the title test separately. Skip `npm run test:template`. It already fails on the base.
+- `npm run dev:frontend` alone shows "missing Rayfin configuration". Use `npm run dev` or mocked auth for visual checks.

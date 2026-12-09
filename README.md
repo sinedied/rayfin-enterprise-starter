@@ -5,6 +5,8 @@
 
 # Rayfin Enterprise Starter
 
+[![Use this template](https://img.shields.io/badge/Use_this_template-2ea44f?style=flat-square&logo=github)](https://github.com/sinedied/rayfin-enterprise-starter/generate)
+[![Rayfin 2.1 or later](https://img.shields.io/badge/Rayfin-%3E%3D2.1-117865?style=flat-square)](https://github.com/microsoft/rayfin)
 [![Node.js 22.13 or later](https://img.shields.io/badge/Node.js-%3E%3D22.13-3c873a?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/en/download)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
@@ -35,12 +37,13 @@ Every app your teams create starts with your logo, colors, fonts and voice.
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/en/download) 22.13 or later
+- [Rayfin](https://github.com/microsoft/rayfin) CLI 2.1 or later
 - A coding agent that loads skills from `.agents/skills/`, such as GitHub Copilot
 - A Microsoft Fabric account to run and deploy the apps you create
 
 ## Make it yours
 
-1. Copy this repository into your organization, as a fork or a new repository.
+1. Select **Use this template** on [sinedied/rayfin-enterprise-starter](https://github.com/sinedied/rayfin-enterprise-starter) to create your copy in your organization.
 2. [Customize your brand](#customize-your-brand).
 3. [Add starter templates](#add-a-starter-template) for your scenarios.
 4. Commit and tag a release, for example `git tag v1.0.0` then `git push --tags`.

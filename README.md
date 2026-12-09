@@ -5,10 +5,10 @@
 
 # Rayfin Enterprise Starter
 
-[![Use this template](https://img.shields.io/badge/Use_this_template-2ea44f?style=flat-square&logo=github)](https://github.com/sinedied/rayfin-enterprise-starter/generate)
-[![Rayfin 2.1 or later](https://img.shields.io/badge/Rayfin-%3E%3D2.1-117865?style=flat-square)](https://github.com/microsoft/rayfin)
+[![Use this template](https://img.shields.io/badge/Use_this_template-555?style=flat-square&logo=github)](https://github.com/sinedied/rayfin-enterprise-starter/generate)
+[![Rayfin 2.1 or later](https://img.shields.io/badge/Rayfin-%3E%3D2.1-0F7F95?style=flat-square)](https://github.com/microsoft/rayfin)
 [![Node.js 22.13 or later](https://img.shields.io/badge/Node.js-%3E%3D22.13-3c873a?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/en/download)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
 [Features](#features) • [Prerequisites](#prerequisites) • [Make it yours](#make-it-yours) • [Create an app](#create-an-app) • [Templates](#templates) • [Resources](#resources)
 

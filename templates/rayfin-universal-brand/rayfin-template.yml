@@ -1,0 +1,8 @@
+apiVersion: v1
+metadata:
+  name: rayfin-universal-brand
+  displayName: Universal Brand App
+  description: Branded Universal App starter. A lean React and Vite workspace that grows into anything while keeping your enterprise brand.
+entries:
+  - path: .
+    name: rayfin-universal-brand

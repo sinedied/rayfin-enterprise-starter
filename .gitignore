@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+*.log
+.vite
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Templates ship without lockfiles. Scaffolding creates a fresh one.
+templates/*/package-lock.json
